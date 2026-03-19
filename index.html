@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idul Fitri Syahdu - Ismi Umayah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at center, #fffcf5 0%, #f7f1e3 100%);
+            color: #4a4238;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .serif { font-family: 'Cormorant Garamond', serif; }
+        .cursive { font-family: 'Great Vibes', cursive; }
+
+        /* Animasi Bintang Kelap-Kelip */
+        .star {
+            position: absolute;
+            background: #d4af37;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+
+        /* Kartu Glassmorphism Premium */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 60px 15px 60px 15px;
+            box-shadow: 0 30px 60px rgba(184, 134, 11, 0.1);
+            animation: slideUp 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animasi Tombol Kirim Doa */
+        .btn-prayer {
+            position: relative;
+            background: #4a4238;
+            color: #f7f1e3;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-prayer:hover {
+            transform: scale(1.05);
+            background: #332d26;
+            box-shadow: 0 10px 25px rgba(74, 66, 56, 0.3);
+        }
+
+        .btn-prayer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .btn-prayer:hover::after {
+            opacity: 1;
+        }
+
+        /* Partikel Hati saat Klik */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: flyUp 1.5s ease-out forwards;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-150px) rotate(20deg) scale(0.5); opacity: 0; }
+        }
+
+        .gold-glow {
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-6">
+
+    <!-- Container Bintang -->
+    <div id="star-field" class="fixed inset-0 pointer-events-none"></div>
+
+    <div class="max-w-2xl w-full relative z-10 text-center">
+        <!-- Judul Atas -->
+        <div class="mb-6 opacity-0 animate-[fadeIn_2s_ease-out_forwards]">
+            <span class="serif italic text-lg tracking-[0.4em] text-stone-400 uppercase">Fitrah yang Suci</span>
+            <div class="h-px w-16 bg-stone-300 mx-auto my-3"></div>
+        </div>
+
+        <!-- Main Card -->
+        <div class="glass-panel p-10 md:p-20 my-6 relative overflow-hidden">
+            <!-- Ornamen Dekorasi -->
+            <div class="absolute -top-10 -left-10 w-32 h-32 border border-amber-200/40 rounded-full opacity-50"></div>
+            <div class="absolute -bottom-10 -right-10 w-32 h-32 border border-amber-200/40 rounded-full opacity-50"></div>
+
+            <h1 class="serif text-5xl md:text-6xl mb-2 text-stone-800 leading-tight">
+                Selamat Hari Raya
+            </h1>
+            <h2 class="serif text-4xl md:text-5xl mb-8 text-amber-700 italic gold-glow">
+                Idul Fitri 1447 H
+            </h2>
+
+            <div class="serif text-xl md:text-2xl text-stone-700 space-y-6 italic leading-relaxed">
+                <p>
+                    "Seiring berakhirnya bulan yang suci, biarkan hati kita menjadi sejernih embun di pagi hari. 
+                    Mungkin jemari tak sempat menjabat, namun doa-doa tulus akan selalu sampai ke tempat tujuan."
+                </p>
+                <p class="text-lg text-stone-600 not-italic font-light leading-relaxed">
+                    Jika ada kata yang melukai rasa, jika ada sikap yang menggores luka, 
+                    dari lubuk hati yang terdalam, izinkan permohonan maaf ini mengetuk pintu kerelaanmu.
+                </p>
+                <p class="serif font-semibold text-stone-800 text-2xl pt-4">
+                    Taqabbalallahu Minna Wa Minkum
+                </p>
+            </div>
+            
+            <div class="mt-14 opacity-0 animate-[fadeIn_2s_ease-out_1.5s_forwards]">
+                <p class="text-stone-400 text-[10px] tracking-[0.5em] uppercase mb-2">Tulus Dari</p>
+                <h3 class="cursive text-5xl text-stone-700">Ismi Umayah</h3>
+            </div>
+        </div>
+
+        <!-- Tombol Kirim Doa -->
+        <div class="mt-8 opacity-0 animate-[fadeIn_2s_ease-out_2s_forwards]">
+            <button onclick="sendLove(event)" class="btn-prayer px-12 py-4 rounded-full text-sm tracking-widest uppercase flex items-center gap-3 mx-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                Kirim Doa Baik
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Terima Kasih -->
+    <div id="modal" class="fixed inset-0 bg-stone-900/40 backdrop-blur-sm hidden z-50 items-center justify-center p-4">
+        <div class="bg-white rounded-[40px] p-10 max-w-sm w-full text-center shadow-2xl">
+            <div class="cursive text-5xl text-amber-600 mb-4">Terima Kasih</div>
+            <p class="text-stone-600 mb-8 italic">"Doa tulusmu telah sampai ke langit. Semoga keberkahan yang sama kembali kepadamu berlipat ganda."</p>
+            <button onclick="closeModal()" class="w-full py-3 rounded-full bg-stone-100 text-stone-800 font-medium hover:bg-stone-200 transition-colors tracking-widest text-xs uppercase">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        // Membuat Bintang Berkelap-kelip
+        const starField = document.getElementById('star-field');
+        const starCount = 60;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * 100}vw`;
+            star.style.top = `${Math.random() * 100}vh`;
+            star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+            star.style.animationDelay = `${Math.random() * 5}s`;
+            starField.appendChild(star);
+        }
+
+        function sendLove(e) {
+            // Animasi Partikel Hati
+            for (let i = 0; i < 12; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '✨';
+                heart.style.left = (e.clientX + (Math.random() - 0.5) * 50) + 'px';
+                heart.style.top = (e.clientY + (Math.random() - 0.5) * 50) + 'px';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1500);
+            }
+
+            // Munculkan Modal
+            setTimeout(() => {
+                const modal = document.getElementById('modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }, 600);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Trigger animasi CSS FadeIn secara manual jika dibutuhkan
+        document.addEventListener('DOMContentLoaded', () => {
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
+
+          
